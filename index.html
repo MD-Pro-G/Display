@@ -1,33 +1,44 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Index</title>
     <style>
+      * {
+        box-sizing: border-box;
+      }
+
       body {
         background: linear-gradient(-45deg, rgb(193, 220, 254), #c2f0fc, #fbc2eb, #a6c1ee);
         background-size: 400% 400%;
         animation: gradientShift 10s ease infinite;
         margin: 0;
-        min-height: 100vh;
+        min-height: 100vh; /* Fallback for older browsers */
+        min-height: 100dvh; /* Fixes footer cutoff on mobile browsers */
         display: flex;
         flex-direction: column;
         font-family: sans-serif;
       }
+
       @keyframes gradientShift {
         0% { background-position: 0% 50%; }
         50% { background-position: 100% 50%; }
         100% { background-position: 0% 50%; }
       }
+
       main {
         flex-grow: 1;
       }
+
       footer {
         background: rgba(255, 255, 255, 0.35);
         backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         border-top: 1px solid rgba(255, 255, 255, 0.6);
         color: #111;
         text-align: center;
         padding: 15px;
+        width: 100%;
       }
     </style>
   </head>
@@ -37,8 +48,7 @@
     </main>
 
     <footer>
-      <p>&copy; 2026 All rights reserved.</p>
+      <p style="margin: 0;">&copy; 2026 Mr. D. All rights reserved.</p>
     </footer>
   </body>
 </html>
-
